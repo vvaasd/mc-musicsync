@@ -1,0 +1,21 @@
+# Local toolchain, caches and research downloads
+.tools/
+.gradle/
+.gradle-user-home/
+research/
+
+# Build outputs and development game instances
+build/
+run/
+logs/
+crash-reports/
+*.hprof
+
+# IDE and operating-system files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store

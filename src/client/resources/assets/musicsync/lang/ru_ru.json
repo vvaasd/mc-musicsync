@@ -1,0 +1,13 @@
+{
+  "musicsync.preview.no_world": "MusicSync: сначала войдите в мир.",
+  "musicsync.preview.no_music": "MusicSync: в текущем окружении фоновая музыка не выбрана.",
+  "musicsync.preview.missing_event": "MusicSync: событие %s отсутствует в загруженных звуках.",
+  "musicsync.preview.empty_event": "MusicSync: событие %s не содержит доступной композиции.",
+  "musicsync.preview.missing_resource": "MusicSync: ресурс %s не найден.",
+  "musicsync.preview.not_started": "MusicSync: не удалось запустить трек. Обычная музыка снова включена; подробности в журнале игры.",
+  "musicsync.preview.queued": "MusicSync: запуск %s → %s. Это локальная проверка, другие игроки её не слышат.",
+  "musicsync.preview.silent": "MusicSync: трек запущен с нулевой громкостью. Проверьте регуляторы музыки и общей громкости.",
+  "musicsync.preview.stopped": "MusicSync: проверка остановлена. Обычная музыка возобновится после ванильной паузы.",
+  "musicsync.preview.inactive": "MusicSync: локальная проверка выключена, музыка работает как обычно.",
+  "musicsync.preview.status": "MusicSync: локальная проверка %s → %s. Синхронизации с сервером пока нет."
+}

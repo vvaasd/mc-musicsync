@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "dev.musicsync.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["MusicManagerMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

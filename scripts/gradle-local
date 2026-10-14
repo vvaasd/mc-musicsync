@@ -1,0 +1,17 @@
+#!/bin/sh
+# Keep the development toolchain and Gradle cache inside this project.
+set -eu
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+local_jdk="$project_dir/.tools/jdk/Contents/Home"
+
+if [ ! -x "$local_jdk/bin/java" ]; then
+    echo "Local JDK 25 is missing: $local_jdk" >&2
+    echo "Install JDK 25 and use ./gradlew, or restore the local JDK." >&2
+    exit 1
+fi
+
+export JAVA_HOME="$local_jdk"
+export GRADLE_USER_HOME="$project_dir/.gradle-user-home"
+export PATH="$JAVA_HOME/bin:$PATH"
+cd "$project_dir"
+exec ./gradlew --no-daemon "$@"
