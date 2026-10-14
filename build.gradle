@@ -68,6 +68,17 @@ tasks.named('check') {
     dependsOn tasks.named('verifyPinnedMusic')
 }
 
+['verifyMusicSessions': 'dev.musicsync.server.MusicSessionsCheck',
+ 'verifyMusicProtocol': 'dev.musicsync.client.MusicProtocolCheck'].each { taskName, checkClass ->
+    tasks.register(taskName, JavaExec) {
+        group = 'verification'
+        dependsOn tasks.named('clientCheckClasses'), tasks.named('clientClasses')
+        classpath = sourceSets.clientCheck.runtimeClasspath
+        mainClass = checkClass
+    }
+    tasks.named('check') { dependsOn tasks.named(taskName) }
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.release = 25
     options.encoding = 'UTF-8'

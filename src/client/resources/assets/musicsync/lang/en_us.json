@@ -9,5 +9,14 @@
   "musicsync.preview.silent": "MusicSync: the track started silently. Check the music and master volume sliders.",
   "musicsync.preview.stopped": "MusicSync: preview stopped. Vanilla music will resume after its normal delay.",
   "musicsync.preview.inactive": "MusicSync: preview is off; vanilla music is active.",
-  "musicsync.preview.status": "MusicSync: local preview %s → %s. Server synchronization is not implemented yet."
+  "musicsync.preview.status": "MusicSync: local preview %s → %s.",
+  "musicsync.sync.status": "MusicSync: %s; %s; %s; session %s.",
+  "musicsync.sync.leader": "leader",
+  "musicsync.sync.listener": "listener",
+  "musicsync.sync.waiting": "waiting for the next track",
+  "musicsync.sync.skipped": "MusicSync: this track was skipped. Check the game log and resource packs.",
+  "musicsync.sync.preview_disabled": "MusicSync: synchronized music is active. Use /musicsync leave before a local preview.",
+  "musicsync.sync.left": "MusicSync: left synchronized music. Vanilla music will resume after its normal delay.",
+  "musicsync.sync.joined": "MusicSync: joining the group; an already playing track will be skipped.",
+  "musicsync.sync.unsupported": "MusicSync: this server does not support music synchronization."
 }

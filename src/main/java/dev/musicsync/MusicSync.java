@@ -1,6 +1,8 @@
 package dev.musicsync;
 
 import net.fabricmc.api.ModInitializer;
+import dev.musicsync.network.MusicProtocol;
+import dev.musicsync.server.MusicSyncServer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -10,6 +12,8 @@ public final class MusicSync implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("MusicSync common entrypoint loaded; synchronization is not enabled yet");
+        MusicProtocol.register();
+        MusicSyncServer.register();
+        LOGGER.info("MusicSync loaded; per-dimension music sessions enabled");
     }
 }

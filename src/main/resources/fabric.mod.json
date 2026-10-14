@@ -3,7 +3,7 @@
   "id": "musicsync",
   "version": "${version}",
   "name": "MusicSync",
-  "description": "Development preview of resource-pack-aware background music playback. Server synchronization is not implemented yet.",
+  "description": "Synchronizes resource-pack background music separately in each dimension using the leader's vanilla music selection.",
   "environment": "*",
   "entrypoints": {
     "main": ["dev.musicsync.MusicSync"],

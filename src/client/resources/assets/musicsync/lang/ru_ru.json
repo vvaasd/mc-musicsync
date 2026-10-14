@@ -9,5 +9,14 @@
   "musicsync.preview.silent": "MusicSync: трек запущен с нулевой громкостью. Проверьте регуляторы музыки и общей громкости.",
   "musicsync.preview.stopped": "MusicSync: проверка остановлена. Обычная музыка возобновится после ванильной паузы.",
   "musicsync.preview.inactive": "MusicSync: локальная проверка выключена, музыка работает как обычно.",
-  "musicsync.preview.status": "MusicSync: локальная проверка %s → %s. Синхронизации с сервером пока нет."
+  "musicsync.preview.status": "MusicSync: локальная проверка %s → %s.",
+  "musicsync.sync.status": "MusicSync: %s; %s; %s; сессия %s.",
+  "musicsync.sync.leader": "ведущий",
+  "musicsync.sync.listener": "слушатель",
+  "musicsync.sync.waiting": "ожидание следующего трека",
+  "musicsync.sync.skipped": "MusicSync: этот трек пропущен. Проверьте журнал игры и ресурс-паки.",
+  "musicsync.sync.preview_disabled": "MusicSync: включена общая музыка. Для локальной проверки сначала выполните /musicsync leave.",
+  "musicsync.sync.left": "MusicSync: общая музыка отключена. Ванильная музыка вернётся после обычной паузы.",
+  "musicsync.sync.joined": "MusicSync: подключение к группе; уже играющий трек будет пропущен.",
+  "musicsync.sync.unsupported": "MusicSync: этот сервер не поддерживает синхронизацию музыки."
 }

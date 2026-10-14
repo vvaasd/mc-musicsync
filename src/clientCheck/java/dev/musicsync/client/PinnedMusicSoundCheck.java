@@ -1,6 +1,9 @@
 package dev.musicsync.client;
 
 import java.util.concurrent.atomic.AtomicInteger;
+import java.nio.ByteBuffer;
+import javax.sound.sampled.AudioFormat;
+import net.minecraft.client.sounds.AudioStream;
 import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.WeighedSoundEvents;
@@ -50,7 +53,25 @@ public final class PinnedMusicSoundCheck {
         require(!instance.isStopped(), "A fresh sound must not be stopped");
         instance.markStopped();
         require(instance.isStopped(), "The sound engine must observe explicit cancellation");
-        System.out.println("PASS: fixed resource, fixed pitch/volume, local music gain, cancellation");
+        AtomicInteger closed = new AtomicInteger();
+        AudioStream stream = new AudioStream() {
+            public AudioFormat getFormat() { return new AudioFormat(44100, 16, 2, true, false); }
+            public ByteBuffer read(int size) { return ByteBuffer.allocate(0); }
+            public void close() { closed.incrementAndGet(); }
+        };
+        PinnedMusicSound prepared = new PinnedMusicSound(eventId, event, selected,
+                RandomSource.create(456), () -> 1.0, stream);
+        require(prepared.getAudioStream(null, resourceId, false).join() == stream, "Engine must receive the prepared stream");
+        require(prepared.getAudioStream(null, resourceId, false).isCompletedExceptionally(), "Prepared stream cannot be consumed twice");
+        prepared.markStopped();
+        require(closed.get() == 0, "Transferred stream is owned and closed by the sound engine");
+        PinnedMusicSound cancelled = new PinnedMusicSound(eventId, event, selected,
+                RandomSource.create(789), () -> 1.0, stream);
+        cancelled.markStopped();
+        cancelled.markStopped();
+        require(closed.get() == 1, "Unused prepared stream must be closed exactly once");
+        require(cancelled.getAudioStream(null, resourceId, false).isCompletedExceptionally(), "Cancelled stream must never start");
+        System.out.println("PASS: fixed resource, fixed pitch/volume, local gain, cancellation, prepared stream ownership");
     }
 
     private static void close(float actual, float expected, String message) {
