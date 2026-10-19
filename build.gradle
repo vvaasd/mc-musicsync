@@ -69,6 +69,7 @@ tasks.named('check') {
 }
 
 ['verifyMusicSessions': 'dev.musicsync.server.MusicSessionsCheck',
+ 'verifyMusicCommands': 'dev.musicsync.server.MusicCommandsCheck',
  'verifyMusicProtocol': 'dev.musicsync.client.MusicProtocolCheck'].each { taskName, checkClass ->
     tasks.register(taskName, JavaExec) {
         group = 'verification'

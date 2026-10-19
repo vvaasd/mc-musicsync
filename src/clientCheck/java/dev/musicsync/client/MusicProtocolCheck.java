@@ -21,7 +21,8 @@ public final class MusicProtocolCheck {
         }
         for (Notice notice : Notice.values()) {
             var packet = new ServerPacket(notice, dimension, 43, notice == Notice.CLOCK ? null : new UUID(1, 2),
-                    notice == Notice.PREPARE ? track : null, 98765, 12345);
+                    notice == Notice.PREPARE || notice == Notice.SELECT ? track : null, 98765, 12345,
+                    notice == Notice.SELECT ? Identifier.parse("mymusic:campfire") : null);
             FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
             try {
                 ServerPacket.CODEC.encode(buffer, packet);

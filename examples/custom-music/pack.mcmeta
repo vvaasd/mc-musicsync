@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "MusicSync — manual custom music",
+    "min_format": [97, 1],
+    "max_format": [97, 1]
+  }
+}

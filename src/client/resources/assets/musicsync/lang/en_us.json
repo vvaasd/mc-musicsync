@@ -18,5 +18,10 @@
   "musicsync.sync.preview_disabled": "MusicSync: synchronized music is active. Use /musicsync leave before a local preview.",
   "musicsync.sync.left": "MusicSync: left synchronized music. Vanilla music will resume after its normal delay.",
   "musicsync.sync.joined": "MusicSync: joining the group; an already playing track will be skipped.",
-  "musicsync.sync.unsupported": "MusicSync: this server does not support music synchronization."
+  "musicsync.sync.unsupported": "MusicSync: the server does not support this protocol. Install the same MusicSync version on server and clients.",
+  "musicsync.sync.no_selection": "MusicSync: no available track for the requested event or current environment. Check the resource pack.",
+  "musicsync.command.empty": "MusicSync: no compatible participants in this dimension. Install the same mod version on clients and use /musicsync join.",
+  "musicsync.command.active": "MusicSync: a track is already playing or being prepared. Use /musicsync next to replace it.",
+  "musicsync.command.requested": "MusicSync: requested a shared track in %s; waiting for selection and readiness.",
+  "musicsync.command.invalid_event": "MusicSync: invalid sound name (maximum 256 characters)."
 }

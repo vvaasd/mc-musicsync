@@ -39,7 +39,7 @@ public final class MusicSyncClient implements ClientModInitializer {
         sync = new SynchronizedMusic(Minecraft.getInstance(), preview);
         ClientPlayNetworking.registerGlobalReceiver(ServerPacket.TYPE, (packet, context) -> sync.receive(packet));
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) ->
-                dispatcher.register(literal("musicsync")
+                dispatcher.register(ClientAdminCommands.addTo(literal("musicsync")
                         .executes(command -> sync.status(command.getSource()))
                         .then(literal("preview").executes(command -> {
                             if (sync.isManaged()) {
@@ -52,7 +52,7 @@ public final class MusicSyncClient implements ClientModInitializer {
                                 ? sync.leave(command.getSource()) : preview.stop(command.getSource())))
                         .then(literal("leave").executes(command -> sync.leave(command.getSource())))
                         .then(literal("join").executes(command -> sync.join(command.getSource())))
-                        .then(literal("status").executes(command -> sync.status(command.getSource())))));
+                        .then(literal("status").executes(command -> sync.status(command.getSource()))))));
         ClientTickEvents.END_CLIENT_TICK.register(client -> { preview.tick(); sync.tick(); });
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> { preview.stop(); sync.disconnect(); });
 

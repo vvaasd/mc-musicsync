@@ -97,6 +97,19 @@ public final class SynchronizedMusic {
                 deadline = clock.localDeadline(packet.timestamp());
                 if (now() - deadline > 250) fail("start packet arrived too late");
             }
+            case SELECT -> {
+                clearTrack();
+                idle = false;
+                offering = true;
+                client.getMusicManager().stopPlaying();
+                if (leader) {
+                    Identifier event = packet.requestedEvent();
+                    Music music = event == null ? client.getSituationalMusic() : null;
+                    if (event == null && music == null) selectionFailed();
+                    else choose(event != null ? event : music.sound().value().location(),
+                            packet.track() == null ? null : packet.track().sound(), true);
+                }
+            }
             default -> { }
         }
     }
@@ -104,14 +117,21 @@ public final class SynchronizedMusic {
     /** Invoked at the vanilla manager's chosen start time, before it creates a sound. */
     public void offer(Music music) {
         if (!allowsVanillaTick()) return;
+        choose(music.sound().value().location(), null, false);
+    }
+
+    private void choose(Identifier eventId, Identifier avoid, boolean forced) {
         var manager = client.getSoundManager();
-        Identifier eventId = music.sound().value().location();
         var event = manager.getSoundEvent(eventId);
         RandomSource random = RandomSource.create();
         Sound sound = event == null ? null : event.getSound(random);
+        // Keep vanilla weighted selection. A one-track event necessarily repeats.
+        for (int attempt = 0; sound != null && avoid != null && sound.getLocation().equals(avoid) && attempt < 32; attempt++)
+            sound = event.getSound(random);
         if (sound == null || sound == SoundManager.EMPTY_SOUND || sound == SoundManager.INTENTIONALLY_EMPTY_SOUND) {
             // Avoid retrying a deliberately silent/broken event every tick.
             client.getMusicManager().stopPlaying();
+            if (forced) selectionFailed();
             return;
         }
         try {
@@ -123,7 +143,13 @@ public final class SynchronizedMusic {
         } catch (IllegalArgumentException error) {
             client.getMusicManager().stopPlaying();
             MusicSync.LOGGER.warn("MusicSync ignored invalid music selection", error);
+            if (forced) selectionFailed();
         }
+    }
+
+    private void selectionFailed() {
+        send(Action.SELECTION_FAILED, null, 0);
+        if (client.player != null) client.player.sendSystemMessage(Component.translatable("musicsync.sync.no_selection"));
     }
 
     private void prepare(Track selected) {

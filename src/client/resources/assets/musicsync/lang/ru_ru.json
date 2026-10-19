@@ -18,5 +18,10 @@
   "musicsync.sync.preview_disabled": "MusicSync: включена общая музыка. Для локальной проверки сначала выполните /musicsync leave.",
   "musicsync.sync.left": "MusicSync: общая музыка отключена. Ванильная музыка вернётся после обычной паузы.",
   "musicsync.sync.joined": "MusicSync: подключение к группе; уже играющий трек будет пропущен.",
-  "musicsync.sync.unsupported": "MusicSync: этот сервер не поддерживает синхронизацию музыки."
+  "musicsync.sync.unsupported": "MusicSync: сервер не поддерживает этот протокол. Установите одинаковую версию MusicSync на сервер и клиенты.",
+  "musicsync.sync.no_selection": "MusicSync: нет доступного трека для указанного события или текущего окружения. Проверьте ресурс-пак.",
+  "musicsync.command.empty": "MusicSync: в этом измерении нет участников с совместимым модом. Установите одинаковую версию на клиенты и выполните /musicsync join.",
+  "musicsync.command.active": "MusicSync: трек уже играет или готовится. Для замены используйте /musicsync next.",
+  "musicsync.command.requested": "MusicSync: запрошен общий трек в %s; ожидаем выбор и готовность клиентов.",
+  "musicsync.command.invalid_event": "MusicSync: недопустимое имя звука (максимум 256 символов)."
 }

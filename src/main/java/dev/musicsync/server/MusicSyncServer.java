@@ -4,6 +4,7 @@ import dev.musicsync.network.MusicProtocol.*;
 import java.util.*;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.MinecraftServer;
@@ -28,13 +29,21 @@ public final class MusicSyncServer {
         Map<MinecraftServer, MusicSyncServer> servers = new IdentityHashMap<>();
         ServerLifecycleEvents.SERVER_STARTING.register(s -> servers.put(s, new MusicSyncServer(s)));
         ServerLifecycleEvents.SERVER_STOPPED.register(servers::remove);
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
+                MusicCommands.register(dispatcher, (source, next, event) -> {
+                    if (!MusicCommands.mayControl(source)) return 0;
+                    MusicSyncServer state = servers.get(source.getServer());
+                    if (state == null) return 0;
+                    long now = now();
+                    state.reconcile(source.getServer(), now);
+                    return MusicCommands.feedback(source,
+                            state.sessions.force(source.getLevel().dimension().identifier(), next, event, now));
+                }));
         ServerTickEvents.END_SERVER_TICK.register(s -> {
             MusicSyncServer state = servers.get(s);
             if (state == null) return;
             long now = now();
-            for (ServerPlayer player : s.getPlayerList().getPlayers()) {
-                if (state.enrolled.contains(player.getUUID())) state.sessions.join(player.getUUID(), player.level().dimension().identifier(), now);
-            }
+            state.reconcile(s, now);
             state.sessions.tick(now);
         });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
@@ -49,6 +58,13 @@ public final class MusicSyncServer {
             MusicSyncServer state = servers.get(context.server());
             if (state != null) state.receive(context.player(), packet);
         });
+    }
+
+    private void reconcile(MinecraftServer server, long now) {
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            if (enrolled.contains(player.getUUID()))
+                sessions.join(player.getUUID(), player.level().dimension().identifier(), now);
+        }
     }
 
     private void receive(ServerPlayer player, ClientPacket packet) {

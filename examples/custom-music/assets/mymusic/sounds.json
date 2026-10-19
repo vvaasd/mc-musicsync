@@ -1,0 +1,10 @@
+{
+  "campfire": {
+    "sounds": [
+      {
+        "name": "mymusic:music/campfire",
+        "stream": true
+      }
+    ]
+  }
+}
